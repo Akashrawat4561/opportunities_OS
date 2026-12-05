@@ -8,7 +8,7 @@
         "dev": "node server.js"
     },
     "peerDependencies": {
-        "@agentrhq/webcmd": ">=0.5.3"
+        "@agentrhq/webcmd": "^0.8.4"
     },
     "dependencies": {
         "cors": "^2.8.6",

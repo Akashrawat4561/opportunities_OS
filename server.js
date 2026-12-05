@@ -14,9 +14,6 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
 
-/**
- * Execute a shell command with a promise wrapper.
- */
 function runCommand(cmd, timeoutMs = 60000) {
   return new Promise((resolve, reject) => {
     exec(cmd, { cwd: __dirname, timeout: timeoutMs, maxBuffer: 15 * 1024 * 1024 }, (error, stdout, stderr) => {
@@ -30,9 +27,6 @@ function runCommand(cmd, timeoutMs = 60000) {
   });
 }
 
-/**
- * Robust JSON extractor in case CLI outputs banners or extra text.
- */
 function extractJSON(text) {
   try {
     return JSON.parse(text);
@@ -58,7 +52,7 @@ function extractJSON(text) {
   }
 }
 
-// ─── Freelance Cache (5 mins TTL) ──────────────────────────────────────────
+
 let freelanceCache = null;
 let freelanceCacheTime = 0;
 
